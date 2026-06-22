@@ -53,6 +53,14 @@ RUN mkdir -p /usr/include/opencv4
 # Copy source into the image.
 COPY . /colmap
 
+RUN mkdir -p /colmap/build/_deps/onnxruntime-subbuild/onnxruntime-populate-prefix/src && \
+    cp /colmap/soft/onnxruntime-linux-x64-gpu-1.24.1.tgz \
+       /colmap/build/_deps/onnxruntime-subbuild/onnxruntime-populate-prefix/src/
+
+RUN mkdir -p /colmap/build/_deps/poselib-subbuild/poselib-populate-prefix/src && \
+    cp /colmap/soft/PoseLib-f119951fca625133112acde48daffa5f20eba451.zip \
+       /colmap/build/_deps/poselib-subbuild/poselib-populate-prefix/src/
+
 # Build and install COLMAP.
 RUN cd /colmap && \
     mkdir -p build/.ccache && \
